@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stanley Ucheoma | Data Analytics Portfolio</title>
+  <meta name="description" content="Data analytics portfolio: Python, SQL and data visualisation projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --forest:#263c31; --forest-2:#1d3027; --copper:#bd783e; --sand:#e9ba85;
+      --cream:#f7f3eb; --paper:#fffdf8; --ink:#292c29; --muted:#625b50; --line:#ded5c5; --brown:#78421e;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif}
+    a{color:var(--brown)}
+    img{max-width:100%;display:block}
+    .wrap{width:min(1180px,92%);margin:auto}
+
+    /* Top bar */
+    .topbar{position:sticky;top:0;z-index:10;background:var(--forest-2);border-bottom:4px solid var(--copper)}
+    .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+    .brand{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:1.4rem;color:var(--sand);text-decoration:none}
+    .topbar nav{display:flex;gap:22px;overflow-x:auto}
+    .topbar nav a{color:#e2e9df;text-decoration:none;font-weight:500;white-space:nowrap}
+    .topbar nav a:hover{color:var(--sand)}
+
+    /* Hero */
+    .hero{background:var(--forest);color:#fff;padding:72px 0 64px;position:relative;overflow:hidden}
+    .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+      border:60px solid var(--copper);opacity:.18}
+    .hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center;position:relative;z-index:1}
+    .eyebrow{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--sand);margin:0 0 12px}
+    .hero h1{font-family:Fraunces,Georgia,serif;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.05;margin:0 0 18px}
+    .hero p.lead{color:#e2e9df;font-size:1.15rem;max-width:620px;margin:0 0 28px}
+    .btn{display:inline-block;padding:13px 24px;border-radius:40px;font-weight:700;text-decoration:none;margin:0 10px 10px 0}
+    .btn-primary{background:var(--sand);color:var(--forest)}
+    .btn-ghost{border:2px solid var(--sand);color:#fff}
+    .btn:hover{transform:translateY(-1px)}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .stat{background:#ffffff12;border:1px solid #ffffff24;border-radius:14px;padding:18px}
+    .stat strong{display:block;font-family:Fraunces,Georgia,serif;font-size:2rem;color:var(--sand);line-height:1.1}
+    .stat span{color:#e2e9df;font-size:.92rem}
+
+    /* Sections */
+    section{padding:64px 0;scroll-margin-top:64px}
+    h2{font-family:Fraunces,Georgia,serif;font-size:clamp(1.9rem,4vw,2.6rem);color:var(--forest);margin:0 0 8px}
+    .section-intro{color:var(--muted);max-width:680px;margin:0 0 32px}
+
+    /* Project cards */
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+      box-shadow:0 6px 22px #352b1712;display:flex;flex-direction:column;transition:transform .2s, box-shadow .2s}
+    .card:hover{transform:translateY(-4px);box-shadow:0 14px 34px #352b1722}
+    .card img{aspect-ratio:16/9;object-fit:cover;width:100%}
+    .card-body{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
+    .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+    .tag{background:#f5eadb;color:var(--brown);font-size:.78rem;font-weight:700;padding:4px 11px;border-radius:20px}
+    .status{font-size:.78rem;font-weight:700;padding:4px 11px;border-radius:20px;background:var(--forest);color:#fff}
+    .status.wip{background:#e2e9df;color:var(--forest)}
+    .card h3{font-family:Fraunces,Georgia,serif;font-size:1.55rem;color:var(--forest);margin:0 0 8px;line-height:1.2}
+    .card p{margin:0 0 14px;color:#3f403c}
+    .card ul{margin:0 0 20px;padding-left:20px;color:#3f403c}
+    .card .actions{margin-top:auto}
+    .card .btn-primary{background:var(--forest);color:#fff}
+    .card .btn-ghost{border-color:var(--copper);color:var(--brown)}
+
+    /* Skills */
+    .skills{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .skill{border-left:4px solid var(--copper);padding:6px 0 6px 16px}
+    .skill h3{margin:0 0 4px;color:var(--brown);font-size:1.08rem}
+    .skill p{margin:0;color:var(--muted);font-size:.95rem}
+
+    /* About + contact */
+    .about{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center}
+    .avatar{width:150px;height:150px;border-radius:50%;background:var(--forest);color:var(--sand);display:grid;place-items:center;
+      font-family:Fraunces,Georgia,serif;font-size:3rem;font-weight:800;border:6px solid var(--sand);object-fit:cover}
+    .contact{background:var(--forest);color:#fff;border-radius:24px;padding:44px;text-align:center}
+    .contact h2{color:#fff}
+    .contact p{color:#e2e9df;max-width:620px;margin:0 auto 22px}
+    footer{text-align:center;padding:28px;color:var(--muted);font-size:.9rem}
+    a:focus-visible{outline:3px solid var(--copper);outline-offset:4px}
+
+    @media (max-width:860px){
+      .hero .wrap{grid-template-columns:1fr}
+      .about{grid-template-columns:1fr;text-align:center}
+      .avatar{margin:auto}
+      .topbar nav{gap:16px;font-size:.92rem}
+      section{padding:48px 0}
+      .contact{padding:30px 20px}
+    }
+    @media (max-width:560px){
+      .topbar .wrap{flex-wrap:wrap;gap:6px;padding:10px 0}
+      .brand{white-space:nowrap}
+      .topbar nav{width:100%;justify-content:space-between}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#top">Stanley Ucheoma</a>
+      <nav aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Data Analytics Portfolio · ARU Peterborough</p>
+        <h1>Turning messy data into clear decisions.</h1>
+        <p class="lead">I'm Stanley Ucheoma, a data analytics student working with Python, SQL and visualisation. These projects follow the full analyst workflow: business question, cleaning, analysis, insight and recommendation.</p>
+        <a class="btn btn-primary" href="#projects">View projects</a>
+        <a class="btn btn-ghost" href="https://github.com/stanleyucheoma4-del" target="_blank" rel="noopener">GitHub profile</a>
+      </div>
+      <div class="stats" aria-label="Portfolio at a glance">
+        <div class="stat"><strong>2,000</strong><span>loan records cleaned and analysed</span></div>
+        <div class="stat"><strong>20</strong><span>Python steps with evidence</span></div>
+        <div class="stat"><strong>6</strong><span>linked SQL tables designed</span></div>
+        <div class="stat"><strong>21</strong><span>SQL queries run and explained</span></div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="projects">
+      <div class="wrap">
+        <p class="eyebrow" style="color:var(--copper)">Selected work</p>
+        <h2>Projects</h2>
+        <p class="section-intro">Each project page walks through the code, the charts and what the results mean for the business.</p>
+
+        <div class="projects">
+          <!-- PROJECT 1: Python -->
+          <article class="card">
+            <img src="assets/covers/loan-default.svg" alt="Loan default project cover showing default rates by credit history">
+            <div class="card-body">
+              <div class="tag-row"><span class="status">Complete</span><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">seaborn</span></div>
+              <h3>Loan Default Analysis</h3>
+              <p>Cleaned a noisy dataset of 2,000 loan applicants, engineered income features and explored what is linked to default.</p>
+              <ul>
+                <li>48% of borrowers defaulted (960 of 2,000)</li>
+                <li>Default rate 90.8% without credit history vs 37.5% with it</li>
+                <li>Income and loan size barely correlated (r ≈ 0.005)</li>
+              </ul>
+              <div class="actions">
+                <a class="btn btn-primary" href="loan-default-analysis/">View project</a>
+                <a class="btn btn-ghost" href="loan-default-analysis/notebooks/loan_analysis.ipynb" download>Notebook</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: SQL -->
+          <article class="card">
+            <img src="assets/covers/retail-sql.svg" alt="RetailConnect SQL project cover showing a database diagram">
+            <div class="card-body">
+              <div class="tag-row"><span class="status">Complete</span><span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">draw.io</span></div>
+              <h3>RetailConnect Sales &amp; Customer Analytics</h3>
+              <p>Designed a 6-table relational database for a fictional UK retailer, then used 21 SQL queries to analyse revenue, customers, products, stock and profit.</p>
+              <ul>
+                <li>£14,380 revenue and £5,369 gross profit from 26 completed orders</li>
+                <li>Electronics brings 65% of revenue, but accessories earn the best margin (53%)</li>
+                <li>Top 5 customers generate 67% of revenue</li>
+              </ul>
+              <div class="actions">
+                <a class="btn btn-primary" href="retailconnect-sql/">View project</a>
+                <a class="btn btn-ghost" href="retailconnect-sql/SQL/04_Business_Analysis.sql" download>SQL queries</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills" id="skills">
+      <div class="wrap">
+        <h2>Skills</h2>
+        <p class="section-intro">The tools and techniques used across these projects.</p>
+        <div class="skill-grid">
+          <div class="skill"><h3>Python</h3><p>pandas, NumPy, Jupyter, data cleaning, feature engineering</p></div>
+          <div class="skill"><h3>Visualisation</h3><p>matplotlib, seaborn, histograms, scatter plots, heatmaps</p></div>
+          <div class="skill"><h3>SQL</h3><p>SQLite, joins, aggregation, subqueries, CTEs, window functions</p></div>
+          <div class="skill"><h3>Data modelling</h3><p>ERDs, primary and foreign keys, normalisation (1NF–3NF)</p></div>
+          <div class="skill"><h3>Business insight</h3><p>KPIs, segmentation, findings written as business actions</p></div>
+          <div class="skill"><h3>Publishing</h3><p>Git, GitHub, GitHub Pages, HTML and CSS</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about">
+        <!-- To use a photo: replace this div with <img class="avatar" src="assets/profile.jpg" alt="Stanley Ucheoma"> -->
+        <div class="avatar" aria-hidden="true">SU</div>
+        <div>
+          <h2>About me</h2>
+          <p>I'm studying data analytics at Anglia Ruskin University, Peterborough. I enjoy finding the story inside a dataset and explaining it in plain language for the people who need to act on it.</p>
+          <p>My projects cover both sides of the analyst toolkit: Python for cleaning and exploring raw data, and SQL for designing databases and answering business questions. I'm looking for a data analyst role where I can turn numbers into decisions, and I'm building my Power BI skills next.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <h2>Let's connect</h2>
+          <p>Open to internships, placements and graduate data roles.</p>
+          <a class="btn btn-primary" href="mailto:Stanleyucheoma4@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://github.com/stanleyucheoma4-del" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Stanley Ucheoma · Built with HTML &amp; CSS · Hosted on GitHub Pages</footer>
+</body>
+</html>
