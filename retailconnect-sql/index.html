@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RetailConnect SQL Analytics | Stanley Ucheoma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#263c31;--copper:#bd783e;--sand:#e9ba85;--cream:#f7f3eb;--paper:#fffdf8;--ink:#292c29;--muted:#625b50;--line:#ded5c5;--brown:#78421e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif}
+a{color:var(--brown)}img{max-width:100%;display:block}
+header{background:linear-gradient(135deg,#3a2416,var(--brown));color:#fff;padding:56px 5% 48px;border-bottom:8px solid var(--sand)}
+.back-top{color:#f5eadb;text-decoration:none;font-weight:600}
+.eyebrow{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--sand);margin:22px 0 10px}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05;margin:0 0 14px}
+header p{max-width:860px;color:#f5eadb;font-size:1.1rem}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tools span{background:#ffffff1f;border:1px solid #ffffff3a;padding:4px 12px;border-radius:20px;font-size:.85rem}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--forest);display:flex;gap:20px;overflow-x:auto;padding:12px 5%}
+nav.toc a{color:#e2e9df;text-decoration:none;white-space:nowrap;font-weight:600;font-size:.92rem}nav.toc a:hover{color:var(--sand)}
+main{width:min(1400px,94%);margin:auto;padding:16px 0 40px}
+section{margin:44px 0;scroll-margin-top:60px}
+h2{font-family:Fraunces,Georgia,serif;font-size:clamp(1.8rem,3.6vw,2.4rem);color:var(--forest);border-bottom:2px solid #c6b99f;padding-bottom:8px;margin:0 0 18px}
+h3{color:var(--brown);margin:0 0 8px;font-size:1.3rem;line-height:1.25}
+.panel,.q,.metric{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 5px 18px #352b1710}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.metric strong{display:block;font-family:Fraunces,Georgia,serif;font-size:2rem;color:var(--brown);line-height:1.15}.metric span{color:var(--muted);font-size:.92rem}
+.wide{grid-column:1/-1}
+figure{margin:10px 0}figure img{width:100%;border:1px solid #d8cebd;border-radius:8px;cursor:zoom-in;background:#fff}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:6px}
+.qnum{margin:0 0 2px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+.finding{border-left:4px solid var(--copper);background:#f5eadb;padding:10px 14px;margin:10px 0 8px;border-radius:0 8px 8px 0}
+.action{border-left:4px solid var(--forest);background:#e7eee8;padding:10px 14px;margin:0;border-radius:0 8px 8px 0}
+table.t{border-collapse:collapse;width:100%;font-size:.95rem}table.t th,table.t td{border:1px solid var(--line);padding:8px 12px;text-align:left}table.t th{background:#f5eadb;color:var(--forest)}
+.hbar{display:grid;grid-template-columns:140px 1fr 80px;align-items:center;gap:10px;margin:8px 0;font-size:.95rem}
+.hbar div{background:#efe8db;border-radius:6px;height:22px}.hbar i{display:block;height:100%;background:var(--copper);border-radius:6px}.hbar b{text-align:right}
+.vchart{display:flex;align-items:flex-end;gap:12px;height:220px;padding-top:24px}
+.vcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.85rem}
+.vcol i{display:block;width:100%;max-width:60px;background:var(--forest);border-radius:6px 6px 0 0}.vcol b{color:var(--brown);margin-bottom:4px}.vcol span{margin-top:6px;color:var(--muted)}
+ul.clean{padding-left:20px;margin:0}ul.clean li{margin:6px 0}
+.btn{display:inline-block;background:var(--sand);color:var(--forest);padding:12px 20px;border-radius:40px;text-decoration:none;font-weight:700;margin:6px 6px 6px 0}
+.download{background:var(--forest);color:#fff;border-radius:24px;padding:36px 28px;text-align:center}
+.download h2{color:#fff;border:0}.download p{color:#e2e9df;max-width:800px;margin:0 auto 16px}
+.back-btn{display:inline-block;border:2px solid var(--sand);color:#fff;text-decoration:none;padding:12px 26px;border-radius:40px;font-weight:700;margin-top:14px}
+footer{text-align:center;padding:22px;background:var(--forest);color:#e2e9df}footer a{color:#fff}
+dialog{max-width:96vw;max-height:96vh;border:0;background:var(--paper);padding:12px;border-radius:12px}dialog img{max-width:92vw;max-height:84vh;object-fit:contain}dialog::backdrop{background:#000c}
+#close{cursor:pointer;padding:8px 14px;margin-bottom:8px}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}.hbar{grid-template-columns:110px 1fr 64px}}
+</style></head><body>
+<header>
+<a class="back-top" href="../portfolio.html">← Stanley Ucheoma · Portfolio</a>
+<p class="eyebrow">SQL portfolio project · ARU Peterborough</p>
+<h1>RetailConnect: Online Retail Sales &amp; Customer Analytics</h1>
+<p>I designed a relational database for a fictional UK online retailer, loaded and validated 153 records, and used 21 SQL queries to answer management questions about revenue, customers, products, stock and profit.</p>
+<div class="tools"><span>SQLite</span><span>SQL</span><span>DB Browser for SQLite</span><span>draw.io</span><span>GitHub Pages</span></div>
+</header>
+<nav class="toc"><a href="#overview">Overview</a><a href="#kpis">KPIs</a><a href="#design">Design</a><a href="#build">Build</a><a href="#validation">Validation</a><a href="#analysis">Analysis</a><a href="#advanced">Advanced SQL</a><a href="#insights">Insights</a><a href="#recommendations">Recommendations</a><a href="#resources">Downloads</a></nav>
+<main>
+
+<section id="overview"><h2>1. Project overview</h2>
+<div class="grid2">
+<div class="panel"><h3>Business problem</h3><p>RetailConnect sells electronics, clothing, home appliances, office supplies and accessories. Its data lived in separate spreadsheets, which caused duplicated customers, inconsistent records and no reliable view of sales or profit.</p></div>
+<div class="panel"><h3>My role and approach</h3><p>As a junior data analyst I followed the full lifecycle: requirements → data modelling → ERD → database build → data population → validation → SQL analysis → insights → recommendations → publishing on GitHub.</p></div>
+</div></section>
+
+<section id="kpis"><h2>2. Key performance indicators</h2>
+<div class="kpis">
+<div class="metric"><strong>£14,380</strong><span>Revenue (completed orders)</span></div>
+<div class="metric"><strong>£5,369</strong><span>Gross profit (37.3% margin)</span></div>
+<div class="metric"><strong>£553.08</strong><span>Average order value</span></div>
+<div class="metric"><strong>26 / 30</strong><span>Orders completed (86.67%)</span></div>
+<div class="metric"><strong>6.67%</strong><span>Cancellation rate (2 orders)</span></div>
+<div class="metric"><strong>20</strong><span>Registered customers (2 never ordered)</span></div>
+</div>
+<div class="grid2" style="margin-top:18px">
+<div class="panel"><h3>Revenue by category</h3><div class="hbar"><span>Electronics</span><div><i style="width:100.0%"></i></div><b>£9,400</b></div><div class="hbar"><span>Accessories</span><div><i style="width:18.3%"></i></div><b>£1,720</b></div><div class="hbar"><span>Office Supplies</span><div><i style="width:12.8%"></i></div><b>£1,200</b></div><div class="hbar"><span>Home Appliances</span><div><i style="width:12.0%"></i></div><b>£1,130</b></div><div class="hbar"><span>Clothing</span><div><i style="width:9.9%"></i></div><b>£930</b></div><figcaption>Electronics brings in 65% of revenue. Source: Query 07.</figcaption></div>
+<div class="panel"><h3>Monthly revenue, 2025</h3><div class="vchart"><div class="vcol"><b>£2.24k</b><i style="height:79%"></i><span>Feb</span></div><div class="vcol"><b>£2.81k</b><i style="height:99%"></i><span>Mar</span></div><div class="vcol"><b>£2.27k</b><i style="height:80%"></i><span>Apr</span></div><div class="vcol"><b>£2.65k</b><i style="height:94%"></i><span>May</span></div><div class="vcol"><b>£2.82k</b><i style="height:100%"></i><span>Jun</span></div><div class="vcol"><b>£1.59k</b><i style="height:57%"></i><span>Jul</span></div></div><figcaption>June was the strongest month; July is low partly because 2 orders are still pending. Source: Query 10.</figcaption></div>
+</div></section>
+
+<section id="design"><h2>3. Database design</h2>
+<div class="grid2">
+<div class="panel"><h3>Entity relationship diagram</h3>
+<figure><a class="zoom" href="ERD/RetailConnect_ERD.png"><img src="ERD/RetailConnect_ERD.png" alt="RetailConnect ERD with six tables in Crow's Foot notation"></a><figcaption>Six tables in Crow's Foot notation. The editable draw.io file is in the downloads.</figcaption></figure></div>
+<div class="panel"><h3>Entities and relationships</h3>
+<table class="t"><tr><th>Parent</th><th>Child</th><th>Cardinality</th></tr>
+<tr><td>Customer</td><td>Orders</td><td>1 to many</td></tr><tr><td>Category</td><td>Product</td><td>1 to many</td></tr>
+<tr><td>Orders</td><td>OrderItem</td><td>1 to many</td></tr><tr><td>Product</td><td>OrderItem</td><td>1 to many</td></tr>
+<tr><td>Orders</td><td>Payment</td><td>1 to zero or one</td></tr></table>
+<h3 style="margin-top:18px">Normalisation</h3>
+<ul class="clean"><li><b>1NF:</b> every field holds one value, so products sit in OrderItem rows rather than a list inside an order.</li>
+<li><b>2NF:</b> non-key fields depend on the whole primary key.</li>
+<li><b>3NF:</b> customer, category and product details are stored once, so names and emails aren't repeated in Orders.</li>
+<li>OrderItem stores the <b>historical</b> UnitPrice and UnitCost, so a future price change can't rewrite past revenue.</li></ul></div>
+</div></section>
+
+<section id="build"><h2>4. Database development</h2>
+<div class="grid2">
+<div class="panel"><h3>Tables and constraints</h3><p>Primary keys, foreign keys, UNIQUE emails and CHECK rules (price above 0, stock at least 0, allowed order and payment statuses) protect data quality from the start.</p><figure><a class="zoom" href="screenshots/03_SQL_Table_Creation.png"><img loading="lazy" src="screenshots/03_SQL_Table_Creation.png" alt="Table creation SQL"></a></figure></div>
+<div class="panel"><h3>Database structure</h3><p>All six tables were created with <code>PRAGMA foreign_keys = ON</code>, parents before children.</p><figure><a class="zoom" href="screenshots/02_Database_Structure.png"><img loading="lazy" src="screenshots/02_Database_Structure.png" alt="Database structure"></a></figure></div>
+</div>
+<div class="panel" style="margin-top:18px"><h3>Populated tables: 153 fictional records</h3>
+<p>Customer 20 · Category 5 · Product 20 · Orders 30 · OrderItem 50 · Payment 28. Payments are calculated from the order lines with <code>INSERT … SELECT</code>, so amounts always match.</p>
+<div class="grid3"><figure><a class="zoom" href="screenshots/04_Customer_Data.png"><img loading="lazy" src="screenshots/04_Customer_Data.png" alt="Customer table data"></a><figcaption>Customer</figcaption></figure><figure><a class="zoom" href="screenshots/05_Category_Data.png"><img loading="lazy" src="screenshots/05_Category_Data.png" alt="Category table data"></a><figcaption>Category</figcaption></figure><figure><a class="zoom" href="screenshots/06_Product_Data.png"><img loading="lazy" src="screenshots/06_Product_Data.png" alt="Product table data"></a><figcaption>Product</figcaption></figure><figure><a class="zoom" href="screenshots/07_Orders_Data.png"><img loading="lazy" src="screenshots/07_Orders_Data.png" alt="Orders table data"></a><figcaption>Orders</figcaption></figure><figure><a class="zoom" href="screenshots/08_OrderItem_Data.png"><img loading="lazy" src="screenshots/08_OrderItem_Data.png" alt="OrderItem table data"></a><figcaption>OrderItem</figcaption></figure><figure><a class="zoom" href="screenshots/09_Payment_Data.png"><img loading="lazy" src="screenshots/09_Payment_Data.png" alt="Payment table data"></a><figcaption>Payment</figcaption></figure></div></div></section>
+
+<section id="validation"><h2>5. Data validation</h2>
+<div class="grid3">
+<div class="panel"><h3>Counts and checks</h3><p>Record counts matched the plan. There are no duplicate emails, no broken foreign keys and no invalid prices, and every completed order's payment matches its total.</p><figure><a class="zoom" href="screenshots/10_Data_Validation.png"><img loading="lazy" src="screenshots/10_Data_Validation.png" alt="Validation results"></a></figure></div>
+<div class="panel"><h3>Integrity check</h3><p><code>PRAGMA integrity_check</code> returned <b>ok</b>.</p><figure><a class="zoom" href="screenshots/11_Database_Integrity.png"><img loading="lazy" src="screenshots/11_Database_Integrity.png" alt="Integrity check returns ok"></a></figure></div>
+<div class="panel"><h3>Constraint testing</h3><p>Three deliberately invalid inserts (a duplicate email, a missing customer and a negative price) were all rejected by the database.</p><figure><a class="zoom" href="screenshots/12_Constraint_Testing.png"><img loading="lazy" src="screenshots/12_Constraint_Testing.png" alt="Constraint test failures"></a></figure></div>
+</div></section>
+
+<section id="analysis"><h2>6. SQL business analysis: 18 queries</h2>
+<p>Revenue = Quantity × UnitPrice; gross profit = Quantity × (UnitPrice − UnitCost). Only <b>completed</b> orders count towards revenue and profit. Click any image to enlarge it.</p>
+<div class="grid2"><article class="q"><p class="qnum">Query 01</p><h3>Total revenue</h3>
+<figure><a class="zoom" href="screenshots/13_Total_Revenue.png"><img loading="lazy" src="screenshots/13_Total_Revenue.png" alt="SQL and output for Total revenue"></a></figure>
+<p class="finding"><strong>Finding:</strong> Completed orders generated £14,380 in revenue. Cancelled and pending orders are excluded, so this is money actually earned.</p>
+<p class="action"><strong>Business action:</strong> Use £14,380 as the baseline and track it monthly against a growth target.</p></article><article class="q"><p class="qnum">Query 02</p><h3>Registered customers</h3>
+<figure><a class="zoom" href="screenshots/14_Total_Customers.png"><img loading="lazy" src="screenshots/14_Total_Customers.png" alt="SQL and output for Registered customers"></a></figure>
+<p class="finding"><strong>Finding:</strong> 20 customers are registered, but only 16 have a completed order (Query 18 shows 2 never ordered; 2 more only have cancelled or pending orders).</p>
+<p class="action"><strong>Business action:</strong> Measure the gap between registered and purchasing customers as a conversion KPI.</p></article><article class="q"><p class="qnum">Query 03</p><h3>Completed orders</h3>
+<figure><a class="zoom" href="screenshots/15_Completed_Orders.png"><img loading="lazy" src="screenshots/15_Completed_Orders.png" alt="SQL and output for Completed orders"></a></figure>
+<p class="finding"><strong>Finding:</strong> 26 of 30 orders were completed (86.67%). The other 4 are split equally: 2 cancelled and 2 pending.</p>
+<p class="action"><strong>Business action:</strong> Follow up the 2 pending orders so they turn into revenue rather than cancellations.</p></article><article class="q"><p class="qnum">Query 04</p><h3>Average order value</h3>
+<figure><a class="zoom" href="screenshots/16_Average_Order_Value.png"><img loading="lazy" src="screenshots/16_Average_Order_Value.png" alt="SQL and output for Average order value"></a></figure>
+<p class="finding"><strong>Finding:</strong> The average completed order is worth £553.08. This is pulled up by laptop and smartphone orders; many orders are much smaller.</p>
+<p class="action"><strong>Business action:</strong> Offer bundles (e.g. laptop + keyboard + bag) to lift order value on smaller baskets.</p></article><article class="q"><p class="qnum">Query 05</p><h3>Best-selling products by quantity</h3>
+<figure><a class="zoom" href="screenshots/17_Best_Selling_Products.png"><img loading="lazy" src="screenshots/17_Best_Selling_Products.png" alt="SQL and output for Best-selling products by quantity"></a></figure>
+<p class="finding"><strong>Finding:</strong> Keyboards lead on volume with 23 units, followed by notebooks (15) and T-shirts (12). These are low-price items bought in multiples.</p>
+<p class="action"><strong>Business action:</strong> Keep keyboard stock high (60 units now) and use it as an add-on in bundles.</p></article><article class="q"><p class="qnum">Query 06</p><h3>Highest revenue products</h3>
+<figure><a class="zoom" href="screenshots/18_Product_Revenue.png"><img loading="lazy" src="screenshots/18_Product_Revenue.png" alt="SQL and output for Highest revenue products"></a></figure>
+<p class="finding"><strong>Finding:</strong> Only 6 laptops sold, yet they earned £5,100 (35% of all revenue). Keyboards sold 23 units but earned only £1,035.</p>
+<p class="action"><strong>Business action:</strong> Protect laptop and smartphone availability: they are the revenue engine.</p></article><article class="q"><p class="qnum">Query 07</p><h3>Revenue by category</h3>
+<figure><a class="zoom" href="screenshots/19_Revenue_By_Category.png"><img loading="lazy" src="screenshots/19_Revenue_By_Category.png" alt="SQL and output for Revenue by category"></a></figure>
+<p class="finding"><strong>Finding:</strong> Electronics brings in £9,400, more than the other four categories combined (£4,980). Clothing is lowest at £930.</p>
+<p class="action"><strong>Business action:</strong> Reduce dependence on one category by growing accessories alongside electronics.</p></article><article class="q"><p class="qnum">Query 08</p><h3>Top five spending customers</h3>
+<figure><a class="zoom" href="screenshots/20_Top_Spending_Customers.png"><img loading="lazy" src="screenshots/20_Top_Spending_Customers.png" alt="SQL and output for Top five spending customers"></a></figure>
+<p class="finding"><strong>Finding:</strong> James Smith spent £2,845, the most of any customer. Four of the top five are in London; together the top five spent £9,680 (67% of revenue).</p>
+<p class="action"><strong>Business action:</strong> Create a VIP tier for the top spenders to protect this concentrated revenue.</p></article><article class="q"><p class="qnum">Query 09</p><h3>Revenue by city</h3>
+<figure><a class="zoom" href="screenshots/21_Revenue_By_City.png"><img loading="lazy" src="screenshots/21_Revenue_By_City.png" alt="SQL and output for Revenue by city"></a></figure>
+<p class="finding"><strong>Finding:</strong> London generated £9,405 from 11 orders, 65% of all revenue. Leeds produced only £180 from 1 order.</p>
+<p class="action"><strong>Business action:</strong> Keep investing in London, and test a local campaign in Leeds and Bristol.</p></article><article class="q"><p class="qnum">Query 10</p><h3>Monthly revenue trends</h3>
+<figure><a class="zoom" href="screenshots/22_Monthly_Revenue_Trend.png"><img loading="lazy" src="screenshots/22_Monthly_Revenue_Trend.png" alt="SQL and output for Monthly revenue trends"></a></figure>
+<p class="finding"><strong>Finding:</strong> June 2025 was the strongest month (£2,820) and July the weakest (£1,595, only 3 completed orders; 2 July orders are still pending).</p>
+<p class="action"><strong>Business action:</strong> Watch July closely: completing the pending orders would add £800 to the month.</p></article><article class="q"><p class="qnum">Query 11</p><h3>Products never purchased</h3>
+<figure><a class="zoom" href="screenshots/23_Unsold_Products.png"><img loading="lazy" src="screenshots/23_Unsold_Products.png" alt="SQL and output for Products never purchased"></a></figure>
+<p class="finding"><strong>Finding:</strong> Smart TV, Printer and Laptop Bag have never appeared in any order. Together they hold 47 units of stock.</p>
+<p class="action"><strong>Business action:</strong> Review their price and visibility; feature the laptop bag as a laptop add-on.</p></article><article class="q"><p class="qnum">Query 12</p><h3>Repeat customers</h3>
+<figure><a class="zoom" href="screenshots/24_Repeat_Customers.png"><img loading="lazy" src="screenshots/24_Repeat_Customers.png" alt="SQL and output for Repeat customers"></a></figure>
+<p class="finding"><strong>Finding:</strong> 9 customers placed more than one completed order. James Smith ordered 3 times; the other 8 ordered twice.</p>
+<p class="action"><strong>Business action:</strong> Launch a loyalty reward after the second order to turn one-off buyers into repeat buyers.</p></article><article class="q"><p class="qnum">Query 13</p><h3>Payment methods (successful payments)</h3>
+<figure><a class="zoom" href="screenshots/25_Payment_Method_Analysis.png"><img loading="lazy" src="screenshots/25_Payment_Method_Analysis.png" alt="SQL and output for Payment methods (successful payments)"></a></figure>
+<p class="finding"><strong>Finding:</strong> PayPal and Bank Transfer are tied on 7 payments each, but Bank Transfer carries far more value (£4,850 vs £3,305).</p>
+<p class="action"><strong>Business action:</strong> Keep all four methods; note the methods were assigned by a rule in this fictional data, so test with real data.</p></article><article class="q"><p class="qnum">Query 14</p><h3>Low stock products</h3>
+<figure><a class="zoom" href="screenshots/26_Low_Stock_Products.png"><img loading="lazy" src="screenshots/26_Low_Stock_Products.png" alt="SQL and output for Low stock products"></a></figure>
+<p class="finding"><strong>Finding:</strong> 7 products have fewer than 10 units. Desk has just 4 left, and Tablet (8 left) earned £1,050.</p>
+<p class="action"><strong>Business action:</strong> Reorder Tablet and Desk first; Smart TV and Printer are low but have never sold, so don&#x27;t restock them yet.</p></article><article class="q"><p class="qnum">Query 15</p><h3>Total gross profit</h3>
+<figure><a class="zoom" href="screenshots/27_Total_Gross_Profit.png"><img loading="lazy" src="screenshots/27_Total_Gross_Profit.png" alt="SQL and output for Total gross profit"></a></figure>
+<p class="finding"><strong>Finding:</strong> Gross profit is £5,369, a 37.3% margin on £14,380 revenue. This is before salaries, rent, delivery and advertising.</p>
+<p class="action"><strong>Business action:</strong> Track gross margin alongside revenue so growth doesn&#x27;t come at the cost of profit.</p></article><article class="q"><p class="qnum">Query 16</p><h3>Category profitability</h3>
+<figure><a class="zoom" href="screenshots/28_Category_Profitability.png"><img loading="lazy" src="screenshots/28_Category_Profitability.png" alt="SQL and output for Category profitability"></a></figure>
+<p class="finding"><strong>Finding:</strong> Electronics makes the most profit (£3,040) but has the lowest margin (32.34%). Accessories earns 53.49% and Clothing 52.04%.</p>
+<p class="action"><strong>Business action:</strong> Promote accessories with every electronics sale: they add profit at a much higher margin.</p></article><article class="q"><p class="qnum">Query 17</p><h3>Cancellation rate</h3>
+<figure><a class="zoom" href="screenshots/29_Order_Cancellation_Rate.png"><img loading="lazy" src="screenshots/29_Order_Cancellation_Rate.png" alt="SQL and output for Cancellation rate"></a></figure>
+<p class="finding"><strong>Finding:</strong> 2 of 30 orders were cancelled (6.67%): a Jacket order and a Tablet order. The data doesn&#x27;t record why.</p>
+<p class="action"><strong>Business action:</strong> Add a cancellation reason field so causes can be measured.</p></article><article class="q"><p class="qnum">Query 18</p><h3>Customers who never ordered</h3>
+<figure><a class="zoom" href="screenshots/30_Customers_Without_Orders.png"><img loading="lazy" src="screenshots/30_Customers_Without_Orders.png" alt="SQL and output for Customers who never ordered"></a></figure>
+<p class="finding"><strong>Finding:</strong> Benjamin Scott (Leeds) and Emily Adams (Birmingham) registered but never placed an order: 10% of customers.</p>
+<p class="action"><strong>Business action:</strong> Send a first-purchase discount to registered customers with no orders.</p></article></div></section>
+
+<section id="advanced"><h2>7. Advanced SQL</h2><div class="grid2"><article class="q wide"><p class="qnum">A1 · CTE + window function SUM() OVER ()</p><h3>Category revenue contribution</h3>
+<figure><a class="zoom" href="screenshots/31_Category_Revenue_Contribution.png"><img loading="lazy" src="screenshots/31_Category_Revenue_Contribution.png" alt="SQL and output for Category revenue contribution"></a></figure><p class="finding"><strong>Finding:</strong> Electronics contributes 65.37% of revenue. The remaining four categories range from 6.47% to 11.96%.</p></article><article class="q wide"><p class="qnum">A2 · CTE + LAG() window function</p><h3>Monthly revenue growth</h3>
+<figure><a class="zoom" href="screenshots/32_Monthly_Revenue_Growth.png"><img loading="lazy" src="screenshots/32_Monthly_Revenue_Growth.png" alt="SQL and output for Monthly revenue growth"></a></figure><p class="finding"><strong>Finding:</strong> Revenue swings month to month: +25.22% in March, -19.25% in April, and -43.44% in July. Six months is too short to call this seasonality.</p></article><article class="q wide"><p class="qnum">A3 · CTE + CASE WHEN + COALESCE</p><h3>Customer segmentation</h3>
+<figure><a class="zoom" href="screenshots/33_Customer_Segmentation.png"><img loading="lazy" src="screenshots/33_Customer_Segmentation.png" alt="SQL and output for Customer segmentation"></a></figure><p class="finding"><strong>Finding:</strong> 7 High Value customers, 0 Medium Value, 9 Low Value and 4 Non-Purchasing. There is no middle tier: customers either buy electronics or small items.</p></article></div></section>
+
+<section id="insights"><h2>8. Key insights</h2>
+<div class="grid2">
+<div class="panel"><h3>1. Orders mostly complete</h3><p>26 of 30 orders completed (86.67%); 2 were cancelled and 2 are pending.</p></div>
+<div class="panel"><h3>2. Electronics drives revenue</h3><p>Electronics earns £9,400, or 65.37% of revenue. That is a strength but also a concentration risk.</p></div>
+<div class="panel"><h3>3. Volume ≠ value</h3><p>Keyboards sold the most units (23), but laptops earned the most revenue (£5,100 from 6 units).</p></div>
+<div class="panel"><h3>4. Margin tells a different story</h3><p>Electronics has the lowest margin (32.34%). Accessories (53.49%) and Clothing (52.04%) are the most profitable per pound sold.</p></div>
+<div class="panel"><h3>5. London dominates</h3><p>London produced £9,405 (65% of revenue) and 4 of the top 5 customers live there.</p></div>
+<div class="panel"><h3>6. Revenue is concentrated in a few customers</h3><p>The top 5 customers spent £9,680, which is 67% of revenue. 9 customers are repeat buyers.</p></div>
+<div class="panel"><h3>7. Some customers and products aren't converting</h3><p>2 customers never ordered and 2 more have no completed order. Smart TV, Printer and Laptop Bag have never sold.</p></div>
+<div class="panel"><h3>8. Stock pressure on sellers</h3><p>7 products have fewer than 10 units. Tablet (8 left) and Desk (4 left) both sell, so they need restocking first.</p></div>
+</div></section>
+
+<section id="recommendations"><h2>9. Business recommendations</h2>
+<div class="panel"><table class="t"><tr><th>Recommendation</th><th>Why (evidence)</th></tr>
+<tr><td>Bundle accessories with electronics</td><td>Accessories margin is 53.49% vs 32.34% for electronics; laptop bags have never sold on their own.</td></tr>
+<tr><td>Loyalty / VIP programme</td><td>Top 5 customers generate 67% of revenue; 9 repeat customers to build on.</td></tr>
+<tr><td>First-purchase incentive</td><td>4 of 20 registered customers have no completed order.</td></tr>
+<tr><td>Reorder Tablet and Desk; hold Smart TV and Printer</td><td>Low stock on products that sell, but no demand yet for the other two.</td></tr>
+<tr><td>Record cancellation reasons</td><td>Cancellation rate is 6.67%, but the data can't explain why.</td></tr>
+<tr><td>Targeted regional marketing</td><td>Leeds (£180) and Bristol (£400) lag far behind London (£9,405).</td></tr>
+<tr><td>Monthly dashboard (e.g. Power BI)</td><td>Revenue swings between −43% and +25% month to month, so it needs regular monitoring.</td></tr>
+</table></div></section>
+
+<section><h2>10. Skills demonstrated</h2>
+<div class="panel"><p>Relational modelling · ERD design · primary and foreign keys · normalisation (1NF–3NF) · DDL and DML · constraints · data validation · INNER and LEFT JOIN · GROUP BY and HAVING · aggregate functions · subqueries · date functions · CASE WHEN · COALESCE · CTEs · window functions (SUM OVER, LAG) · KPI reporting · customer segmentation · business communication · GitHub Pages.</p>
+<p style="margin:0;color:var(--muted);font-size:.92rem">Limitations: the data is small (30 orders over six months) and fictional, and payment methods were assigned by a rule, so findings show the method rather than real market behaviour.</p></div></section>
+
+<section id="resources"><div class="download"><h2>Download project resources</h2>
+<p>Open the database in DB Browser for SQLite, or run the scripts in order: 01 → 02 → 03 → 04.</p>
+<a class="btn" href="database/RetailConnect.db" download>↓ SQLite database</a>
+<a class="btn" href="ERD/RetailConnect_ERD.drawio" download>↓ Editable ERD (draw.io)</a>
+<a class="btn" href="ERD/RetailConnect_ERD.png" download>↓ ERD image</a>
+<a class="btn" href="SQL/01_Create_Tables.sql" download>↓ 01 Create tables</a>
+<a class="btn" href="SQL/02_Insert_Records.sql" download>↓ 02 Insert records</a>
+<a class="btn" href="SQL/03_Data_Validation.sql" download>↓ 03 Validation</a>
+<a class="btn" href="SQL/04_Business_Analysis.sql" download>↓ 04 Analysis queries</a><br>
+<a class="back-btn" href="../portfolio.html">← Back to main portfolio</a></div></section>
+</main>
+<footer>RetailConnect SQL Analytics · Stanley Ucheoma · All data fictional and for education · <a href="../portfolio.html">Return to portfolio</a></footer>
+<dialog id="lightbox"><button id="close">Close ×</button><img alt="Enlarged evidence" id="large"></dialog>
+<script>const d=document.getElementById("lightbox");document.querySelectorAll(".zoom").forEach(a=>a.addEventListener("click",e=>{if(typeof d.showModal!=="function")return;e.preventDefault();document.getElementById("large").src=a.querySelector("img").src;d.showModal()}));document.getElementById("close").onclick=()=>d.close();d.addEventListener("click",e=>{if(e.target===d)d.close()});</script>
+</body></html>
